@@ -1,138 +1,16 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#07110e">
-  <meta name="description" content="Time Encrypt：服务器校时、固定 129 位、一刻钟有效的临时密文工具。支持口令保护和免口令便捷模式。">
-  <meta name="robots" content="index,follow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
-  <link rel="canonical" href="https://zbnw.qzz.io/projects/timenc/">
-  <meta property="og:title" content="Time Encrypt · 一刻钟临时密文">
-  <meta property="og:description" content="服务器校时、固定 129 位、零存储。可选择口令保护或免口令便捷模式。">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://zbnw.qzz.io/projects/timenc/">
-  <title>Time Encrypt · 一刻钟临时密文</title>
-  <link rel="stylesheet" href="styles.css?v=4.0.0">
+  <meta http-equiv="refresh" content="0;url=https://zbnw.qzz.io/TimeEnc/">
+  <link rel="canonical" href="https://zbnw.qzz.io/TimeEnc/">
+  <title>Time Encrypt · 正在前往新地址</title>
 </head>
-<body id="top">
-  <a class="skip-link" href="#cipherForm">跳到加密工具</a>
-
-  <header class="topbar">
-    <a class="brand" href="#top" aria-label="Time Encrypt 页面顶部">
-      <span class="brand-mark" aria-hidden="true">TE</span>
-      <span>Time <b>Encrypt</b></span>
-    </a>
-    <a class="site-link" href="https://zbnw.qzz.io" target="_blank" rel="noopener noreferrer">
-      zbnw.qzz.io <span aria-hidden="true">↗</span>
-    </a>
-  </header>
-
-  <main>
-    <section class="hero" aria-labelledby="heroTitle">
-      <div class="hero-copy">
-        <p class="eyebrow"><span aria-hidden="true"></span> SERVER-TIMED · 15 MINUTES</p>
-        <h1 id="heroTitle">只在当下<br><em>短暂可读</em></h1>
-        <p class="hero-intro">把 43 字节以内的短消息封装成固定 129 位密文。页面以服务器响应时间签发与验证，满 900 秒立即失效。</p>
-        <ul class="trust-list" aria-label="产品特性">
-          <li>零存储</li><li>零依赖</li><li>服务器校时</li>
-        </ul>
-      </div>
-
-      <aside class="clock-card" aria-label="服务器时间窗口">
-        <div class="clock-head">
-          <span>SERVER CLOCK</span>
-          <span class="time-state" id="timeStatus" data-state="pending">同步中</span>
-        </div>
-        <strong id="currentTime">--:--:--</strong>
-        <span class="current-date" id="currentDate">等待服务器校时</span>
-        <div class="time-progress" aria-hidden="true"><i id="minuteProgress"></i></div>
-        <span class="window-label" id="windowLabel">校时成功后才能生成或验证密文</span>
-        <button class="sync-button" id="syncButton" type="button">重新同步</button>
-        <p>时间来自当前站点的 HTTP <code>Date</code> 响应头；失败时关闭加解密，不回退到设备时钟。</p>
-      </aside>
-    </section>
-
-    <section class="workspace" aria-labelledby="toolTitle">
-      <div class="section-kicker"><span>ENCRYPTION DESK</span><b>所有内容仅在当前页面内存中处理</b></div>
-      <h2 class="visually-hidden" id="toolTitle">加密与解密工具</h2>
-      <div class="tabs" role="tablist" aria-label="选择操作模式">
-        <button class="tab active" id="encryptTab" type="button" role="tab" aria-selected="true" aria-controls="cipherPanel" tabindex="0" data-mode="encrypt">生成密文</button>
-        <button class="tab" id="decryptTab" type="button" role="tab" aria-selected="false" aria-controls="cipherPanel" tabindex="-1" data-mode="decrypt">解开密文</button>
-      </div>
-
-      <div class="panel" id="cipherPanel" role="tabpanel" aria-labelledby="encryptTab" aria-busy="false">
-        <div class="panel-topline">
-          <span class="mode-badge convenience" id="modeBadge">免口令便捷模式</span>
-          <span>固定 129 位 · AES-256-GCM</span>
-        </div>
-        <div class="mode-notice warning" id="modeNotice">
-          <strong>无需口令，但不保密</strong><span>任何拿到密文的人都能解开；仅适合低敏感临时内容。</span>
-        </div>
-
-        <form id="cipherForm" autocomplete="off" novalidate>
-          <div class="field-head">
-            <label for="secretInput">共享口令 <small>可选</small></label>
-            <span id="secretMeta">留空即可免口令解密</span>
-          </div>
-          <div class="input-shell">
-            <span aria-hidden="true">⌁</span>
-            <input id="secretInput" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false" maxlength="256" placeholder="留空为便捷模式；填写后启用口令保护" aria-describedby="secretMeta">
-            <button class="icon-button" id="toggleSecret" type="button" aria-label="显示口令" aria-pressed="false">显示</button>
-          </div>
-
-          <div id="encryptFields">
-            <div class="field-head"><label for="plainInput">要处理的内容</label><span id="byteCount">0 / 43 字节</span></div>
-            <textarea id="plainInput" rows="4" placeholder="输入短消息、验证码或临时指令…" aria-describedby="byteCount" aria-invalid="false"></textarea>
-          </div>
-
-          <div id="decryptFields" hidden>
-            <div class="field-head"><label for="tokenInput">收到的密文</label><span id="tokenCount">0 / 104 字符</span></div>
-            <textarea id="tokenInput" class="token-input" rows="5" spellcheck="false" autocapitalize="none" autocorrect="off" maxlength="160" placeholder="粘贴 26 组 × 4 位的完整密文…" aria-describedby="tokenCount" aria-invalid="false"></textarea>
-          </div>
-
-          <div class="action-row">
-            <button class="primary-button" id="submitButton" type="submit" disabled><span id="buttonText">生成一刻钟密文</span><span aria-hidden="true">→</span></button>
-            <button class="clear-button" id="clearButton" type="button">清空</button>
-          </div>
-          <p class="error" id="errorMessage" role="alert" aria-live="assertive"></p>
-          <p class="visually-hidden" id="statusMessage" role="status" aria-live="polite"></p>
-        </form>
-
-        <div class="result" id="resultBox" role="status" aria-live="polite" tabindex="-1" hidden>
-          <div class="result-head"><span><i aria-hidden="true"></i><b id="resultTitle">密文已生成</b></span><span id="expiryBadge">15:00 后失效</span></div>
-          <pre id="resultText" tabindex="0" aria-label="操作结果"></pre>
-          <div class="result-meta"><span id="issuedAtTime">签发 --:--:--</span><span id="protocolBadge">协议 v4</span><span id="resultMode" class="protected">口令保护</span></div>
-          <button class="copy-button" id="copyButton" type="button"><span id="copyButtonText">复制结果</span></button>
-        </div>
-      </div>
-    </section>
-
-    <section class="feature-grid" aria-label="核心能力">
-      <article><span>01</span><h3>可信时间锚</h3><p>每次操作前读取同源服务器时间，使用单调计时器推进，设备时钟不参与协议。</p></article>
-      <article><span>02</span><h3>认证加密</h3><p>口令模式使用 PBKDF2、HKDF 和 AES-GCM；篡改、错误口令与过期密文都会被拒绝。</p></article>
-      <article><span>03</span><h3>明确的便利边界</h3><p>免口令模式适合非敏感分享。它无需口令，但任何持有密文的人都能解开。</p></article>
-    </section>
-
-    <section class="protocol" aria-labelledby="protocolTitle">
-      <div class="protocol-heading"><span>OPEN PROTOCOL</span><h2 id="protocolTitle">安全来自密钥，不来自隐藏代码</h2><p>实现公开、无依赖、无存储。协议把模式、随机 IV、认证密文编码为固定长度 Base62；连字符只用于可读分组。</p></div>
-      <div class="protocol-body">
-        <div class="flow"><div><b>01</b><strong>校时</strong><span>同源 HEAD 响应 Date</span></div><div><b>02</b><strong>派生</strong><span>PBKDF2 600,000 + HKDF</span></div><div><b>03</b><strong>封装</strong><span>AES-256-GCM + 随机 IV</span></div><div><b>04</b><strong>验证</strong><span>第 900 秒立即拒绝</span></div></div>
-        <aside><strong>生产边界</strong><p>浏览器中的时间仍由站点/CDN响应提供，不能替代受控后端。高敏感业务应把可信时钟和主密钥放在服务端，并实施速率限制与审计。</p></aside>
-      </div>
-    </section>
-
-    <section class="contact" aria-labelledby="contactTitle">
-      <div><span>CONTACT</span><h2 id="contactTitle">联系与反馈</h2><p>发现问题、提出改进，或交流协议实现。</p></div>
-      <!--email_off--><a href="mailto:zbnzqzs@gmail.com">zbnzqzs@gmail.com <span aria-hidden="true">↗</span></a><!--/email_off-->
-      <p class="generation-credit">由 <strong>Codex GPT-5.6 Sol</strong> 生成</p>
-    </section>
-  </main>
-
-  <script src="crypto-core.mjs?v=4.0.0"></script>
-  <script src="app.js?v=4.0.0"></script>
+<body>
+  <p>Time Encrypt 已迁移至独立项目，正在跳转……</p>
+  <p><a href="https://zbnw.qzz.io/TimeEnc/">未自动跳转时，请点击这里继续</a></p>
 </body>
 </html>
-
