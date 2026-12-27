@@ -104,13 +104,6 @@ const PROJECTS = [
     date: "2026-07",
   },
   {
-    name: "INCEPT10N",
-    desc: "转载自 aem1k：同时是 JPEG、CSS、JS 与 HTML 的多语言文件",
-    tags: ["转载","aem1k","Polyglot"],
-    url: "https://incept10n.com/",
-    date: "2026-07",
-  },
-  {
     name: "Theseus",
     desc: "转载自 aem1k：迷宫生成与自动求解",
     tags: ["转载","aem1k","创意编程"],
